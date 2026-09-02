@@ -104,12 +104,7 @@ select#sort{padding:12px 16px;border:1px solid var(--line);background:var(--bg-s
 .pcard:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow)}
 .pvisual{height:130px;display:grid;place-items:center;font-size:44px;position:relative;background:var(--bg-soft);cursor:pointer}
 .pvisual::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--line)}
-.pbadges{position:absolute;top:12px;left:12px;display:flex;gap:6px}
-.pbadge{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px}
-.pbadge.stock{background:#e3f6ec;color:#1f7a4d;border:1px solid #b8e6cc}
-.pbadge.order{background:var(--accent-soft);color:var(--accent-dark);border:1px solid #f7cfae}
-.pbadge.own{background:#e8ecfe;color:#4453c9;border:1px solid #c7cffa}
-.ptemp{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;color:var(--accent-dark);
+.ptemp{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;color:var(--accent-dark);
   background:var(--accent-soft);border:1px solid #f7cfae;padding:4px 8px}
 .pbody{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pcat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
@@ -144,6 +139,17 @@ select#sort{padding:12px 16px;border:1px solid var(--line);background:var(--bg-s
 .spec td:first-child{color:var(--ink-faint)}
 .spec td:last-child{text-align:right;font-weight:600;color:var(--ink)}
 
+/* ---------- related products ---------- */
+.related{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.related h4{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.related-item{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);cursor:pointer;transition:.2s}
+.related-item:hover{border-color:var(--accent);background:var(--accent-soft)}
+.related-item .ricon{font-size:20px;width:36px;height:36px;flex:none;display:grid;place-items:center;background:var(--bg-soft)}
+.related-item .rtext{min-width:0}
+.related-item b{display:block;font-size:.84rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.related-item span{font-size:.74rem;color:var(--ink-faint)}
+
 /* ---------- footer ---------- */
 footer{background:var(--bg-deep);color:#aab5c2;padding:56px 0 30px;margin-top:20px}
 .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
@@ -160,11 +166,13 @@ footer ul a:hover{color:var(--accent)}
 /* ---------- responsive ---------- */
 @media (max-width:860px){
   nav.menu{display:none}
+  .nav-cta{display:none}
   .nav-toggle{display:flex}
 }
 @media (max-width:720px){
   .f-grid{grid-template-columns:1fr}
   .f-grid > div + div{margin-top:8px}
+  .related-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -179,20 +187,24 @@ footer ul a:hover{color:var(--accent)}
       <img class="logo-img" src="slike/logo.png" alt="Termogradnje">
     </a>
     <nav class="menu" aria-label="Glavna navigacija">
-      <a href="index.html">Domov</a>
-      <a href="index.html#storitve">Storitve</a>
-      <a href="index.html#sektorji">Sektorji</a>
+      <a href="storitve.html">Storitve</a>
+      <a href="sektorji.html">Sektorji</a>
+      <a href="proces.html">Kako delamo</a>
+      <a href="o-nas.html">O nas</a>
+      <a href="reference.html">Reference</a>
       <a href="trgovina.html" class="active">Izdelki</a>
-      <a href="index.html#kontakt">Kontakt</a>
     </nav>
+    <a class="btn small nav-cta" href="index.html#kontakt">Kontakt</a>
     <button class="nav-toggle" aria-label="Meni" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
   <nav class="mobile-menu" aria-label="Mobilni meni">
-    <a href="index.html">Domov</a>
-    <a href="index.html#storitve">Storitve</a>
-    <a href="index.html#sektorji">Sektorji</a>
+    <a href="storitve.html">Storitve</a>
+    <a href="sektorji.html">Sektorji</a>
+    <a href="proces.html">Kako delamo</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="reference.html">Reference</a>
     <a href="trgovina.html">Izdelki</a>
     <a class="mm-cta" href="index.html#kontakt">Kontakt</a>
   </nav>
@@ -247,8 +259,11 @@ footer ul a:hover{color:var(--accent)}
       <div>
         <h4>Povezave</h4>
         <ul>
-          <li><a href="index.html">Domov</a></li>
-          <li><a href="index.html#storitve">Storitve</a></li>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="sektorji.html">Sektorji</a></li>
+          <li><a href="proces.html">Kako delamo</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="reference.html">Reference</a></li>
           <li><a href="trgovina.html">Izdelki</a></li>
           <li><a href="index.html#kontakt">Kontakt</a></li>
         </ul>
@@ -306,7 +321,6 @@ const P = (DATA.products || []).filter(p => p.active !== false);
 const CATS = [...new Set(P.map(p => p.cat))];
 const ICONS = {'Betoni':'🪨','Opeke':'🧱','Izolacijski materiali':'🧣','Plošče in moduli':'🟧','Malte in kiti':'🪣','Tesnila in tkanine':'🧵','Keramika':'⚱️','Prefabrikati':'📐','Peči in oprema':'🏭','Cementi':'🏗️','Orodje':'🧰'};
 const icon = c => ICONS[c] || '📦';
-const BADGE = {stock:['stock','Na zalogi'], order:['order','Po naročilu'], own:['own','Lastna proizvodnja']};
 
 /* ================= state ================= */
 let activeCat = 'Vse', query = '', sortBy = 'rec';
@@ -330,12 +344,10 @@ function renderGrid() {
     return;
   }
   grid.innerHTML = list.map((p, i) => {
-    const [bc, bl] = BADGE[p.badge] || BADGE.stock;
     return `
     <article class="pcard" style="animation-delay:${Math.min(i * 45, 400)}ms">
       <div class="pvisual" data-open="${p.id}">
         <span>${icon(p.cat)}</span>
-        <div class="pbadges"><span class="pbadge ${bc}">${bl}</span></div>
         ${p.temp != null ? `<span class="ptemp">${p.temp} °C</span>` : ''}
       </div>
       <div class="pbody">
@@ -363,19 +375,30 @@ document.getElementById('sort').addEventListener('change', e => { sortBy = e.tar
 const pModal = document.getElementById('pModal'), overlay = document.getElementById('overlay');
 function openProduct(id) {
   const p = P.find(x => x.id === id); if (!p) return;
-  const [bc, bl] = BADGE[p.badge] || BADGE.stock;
+  const related = P.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
   document.getElementById('mVis').innerHTML = icon(p.cat);
   document.getElementById('mBody').innerHTML = `
     <h3>${p.name}</h3>
-    <span class="pcat">${p.cat} · <span class="pbadge ${bc}">${bl}</span></span>
+    <span class="pcat">${p.cat}</span>
     <p>${p.desc}</p>
     <table class="spec">
       ${p.temp != null ? `<tr><td>Maks. delovna temperatura</td><td>${p.temp} °C</td></tr>` : ''}
       <tr><td>Tehnični podatek</td><td>${p.density || '—'}</td></tr>
       <tr><td>Enota</td><td>${p.unit}</td></tr>
-      <tr><td>Dobavljivost</td><td>${bl}</td></tr>
     </table>
-    <a class="btn" href="index.html#kontakt">Povprašajte za ta izdelek</a>`;
+    <a class="btn" href="index.html#kontakt">Povprašajte za ta izdelek</a>
+    ${related.length ? `
+    <div class="related">
+      <h4>Podobni izdelki</h4>
+      <div class="related-grid">
+        ${related.map(r => `
+          <div class="related-item" data-open="${r.id}">
+            <span class="ricon">${icon(r.cat)}</span>
+            <div class="rtext"><b>${r.name}</b><span>${r.unit}</span></div>
+          </div>`).join('')}
+      </div>
+    </div>` : ''}`;
+  document.querySelector('.m-card').scrollTop = 0;
   pModal.classList.add('on'); overlay.classList.add('on');
 }
 function closeAll() {
