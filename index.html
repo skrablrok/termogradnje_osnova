@@ -209,6 +209,52 @@
   .teaser-cta.dark a{border-color:rgba(255,255,255,.35);color:#fff}
   .teaser-cta.dark a:hover{background:rgba(255,255,255,.12);border-color:#fff}
 
+  /* ---------- SERVICES (interactive panel) ---------- */
+  .svc-panelwrap{
+    display:grid;grid-template-columns:.85fr 1.15fr;gap:0;
+    margin-top:16px;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .svc-tabs{display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line)}
+  .svc-tab{
+    display:flex;align-items:center;gap:16px;
+    padding:22px 26px;text-align:left;
+    background:none;border:0;border-bottom:1px solid var(--line);
+    font:inherit;font-size:1.02rem;font-weight:700;color:var(--ink-soft);
+    cursor:pointer;position:relative;transition:.22s;flex:1;
+  }
+  .svc-tab:last-child{border-bottom:0}
+  .svc-tab .t-num{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--ink-faint);width:28px;flex:none;transition:.22s}
+  .svc-tab::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);transform:scaleY(0);transition:.22s}
+  .svc-tab:hover{color:var(--ink);background:var(--bg-soft)}
+  .svc-tab.active{color:var(--ink);background:var(--bg-soft)}
+  .svc-tab.active::before{transform:scaleY(1)}
+  .svc-tab.active .t-num{color:var(--accent)}
+  .svc-tab .t-arrow{margin-left:auto;color:var(--accent);opacity:0;transform:translateX(-6px);transition:.22s}
+  .svc-tab.active .t-arrow{opacity:1;transform:none}
+  .svc-stage{
+    position:relative;background:linear-gradient(160deg,var(--bg-deep) 0%,var(--bg-deep2) 100%);
+    color:#fff;padding:52px 54px;min-height:480px;
+    display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+    background-size:cover;background-position:center;
+    transition:background-image .3s;
+  }
+  .svc-stage.bg-a{background-image:linear-gradient(100deg,rgba(19,26,36,.92) 0%,rgba(19,26,36,.58) 45%,rgba(19,26,36,.24) 100%),var(--ph1)}
+  .svc-stage.bg-b{background-image:linear-gradient(100deg,rgba(19,26,36,.92) 0%,rgba(30,20,12,.55) 45%,rgba(30,20,12,.22) 100%),var(--ph2)}
+  .svc-stage.bg-c{background-image:linear-gradient(100deg,rgba(19,26,36,.92) 0%,rgba(20,28,38,.55) 45%,rgba(20,28,38,.22) 100%),var(--phf)}
+  .svc-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 300px at 90% 10%,rgba(224,91,31,.22),transparent 65%)}
+  .svc-ghost{position:absolute;right:24px;bottom:-14px;z-index:0;font-size:11rem;font-weight:800;line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.12);user-select:none;pointer-events:none}
+  .svc-pane{position:relative;z-index:1;display:none;animation:fadeUp .35s ease}
+  .svc-pane.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .svc-pane .kicker{color:#f0895a}
+  .svc-pane h3{font-size:1.9rem;letter-spacing:-.02em;margin-bottom:14px}
+  .svc-pane > p{color:#b9c3cf;font-size:1.02rem;max-width:480px;margin-bottom:24px}
+  .svc-points{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-bottom:30px}
+  .svc-points li{display:flex;align-items:center;gap:10px;font-size:.93rem;font-weight:600;color:#dfe5ec}
+  .svc-points li::before{content:"";width:7px;height:7px;border-radius:2px;flex:none;background:var(--accent);transform:rotate(45deg)}
+  .svc-pane .btn{align-self:flex-start}
+
   /* ---------- SECTORS (dark typographic index) ---------- */
   .sectors{
     background:linear-gradient(160deg,var(--bg-deep) 0%,var(--bg-deep2) 100%);
@@ -216,6 +262,55 @@
   }
   .sectors .lead{color:#b9c3cf}
   .photo{background-size:cover;background-position:center}
+  .sectors-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start;margin-top:44px}
+  .sectors-intro{position:sticky;top:110px}
+  .sect-list{list-style:none;counter-reset:sect}
+  .sect-list li{
+    counter-increment:sect;
+    display:flex;align-items:center;gap:20px;
+    padding:22px 6px;border-bottom:1px solid rgba(255,255,255,.14);
+    font-size:clamp(1.15rem,2vw,1.5rem);font-weight:700;letter-spacing:-.01em;
+    color:#dfe5ec;transition:color .25s,padding .25s;cursor:default;
+  }
+  .sect-list li:first-child{border-top:1px solid rgba(255,255,255,.14)}
+  .sect-list li::before{content:counter(sect,decimal-leading-zero);font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.1em;flex:none;width:34px}
+  .sect-list li::after{content:"→";margin-left:auto;color:var(--accent);opacity:0;transform:translateX(-8px);transition:.25s}
+  .sect-list li:hover{color:#fff;padding-left:16px}
+  .sect-list li:hover::after{opacity:1;transform:none}
+  .sect-list li.active{color:var(--accent);padding-left:16px}
+  .sect-list li.active::after{content:"←";opacity:1;transform:none}
+  .sect-note{margin-top:20px;font-size:.9rem;color:#8b96a5}
+  .sect-note a{color:var(--accent);font-weight:700}
+  .sect-note a:hover{color:#fff}
+  .intro-visual{
+    position:relative;height:230px;margin-bottom:28px;padding:22px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    background-size:cover;background-position:center;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .intro-visual::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(19,26,36,.92) 0%,rgba(19,26,36,.1) 100%)}
+  .intro-visual .kicker{position:relative;z-index:1;margin-bottom:8px}
+  .intro-visual h2{position:relative;z-index:1;margin-bottom:0;font-size:1.55rem}
+  .intro-stats{display:flex;gap:32px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+  .intro-stats div{display:flex;flex-direction:column}
+  .intro-stats b{font-size:1.9rem;font-weight:800;color:var(--accent);letter-spacing:-.02em;line-height:1}
+  .intro-stats span{font-size:.76rem;color:#8b96a5;text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+  .sect-pane{display:none}
+  .sect-pane.active{display:block;animation:sectIn .45s ease}
+  @keyframes sectIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+  .sect-back{
+    display:inline-flex;align-items:center;gap:8px;
+    background:none;border:0;cursor:pointer;font:inherit;
+    color:#8b96a5;font-weight:700;font-size:.86rem;
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;padding:0;
+    transition:.2s;
+  }
+  .sect-back:hover{color:var(--accent)}
+  .sect-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+  .sect-thumbs .thumb{height:110px;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.14)}
+  .th-1{background-image:var(--pt1)}.th-2{background-image:var(--pt2)}
+  .th-3{background-image:var(--pt3)}.th-4{background-image:var(--pt4)}
+  .th-5{background-image:var(--pt5)}.th-6{background-image:var(--pt6)}
 
   /* ---------- PROCESS ---------- */
   .process-band{background:var(--bg-soft)}
@@ -255,6 +350,20 @@
     background:radial-gradient(320px 240px at 75% 20%,rgba(224,91,31,.28),transparent 65%);
   }
   .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+
+  /* ---------- VALUES ---------- */
+  .values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
+  .value{padding:0 6px}
+  .value h3{display:flex;align-items:center;gap:10px;font-size:1.05rem;margin-bottom:8px}
+  .value .dot{width:10px;height:10px;background:var(--accent);flex:none}
+  .value p{color:var(--ink-soft);font-size:.94rem}
+  .mission{
+    margin-top:56px;background:var(--accent-soft);
+    border-left:5px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+    padding:30px 34px;font-size:1.18rem;font-weight:600;color:var(--ink);
+    max-width:820px;
+  }
+  .mission small{display:block;margin-top:8px;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 
   /* ---------- REFERENCES (minimal strip) ---------- */
   .refs{background:var(--bg-soft)}
@@ -340,6 +449,16 @@
     .stat:nth-child(-n+2){border-top:0}
     .contact-grid,.f-grid,.about-grid{grid-template-columns:1fr}
     .about-grid .media-box{min-height:240px}
+    .values-grid{grid-template-columns:repeat(2,1fr)}
+    .svc-panelwrap{grid-template-columns:1fr}
+    .svc-tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+    .svc-tab{flex:none;border-bottom:0;border-right:1px solid var(--line);padding:16px 18px;font-size:.92rem}
+    .svc-tab .t-arrow{display:none}
+    .svc-tab::before{width:100%;height:3px;bottom:auto;transform:scaleX(0)}
+    .svc-tab.active::before{transform:scaleX(1)}
+    .svc-stage{padding:40px 28px;min-height:0}
+    .sectors-split{grid-template-columns:1fr;gap:32px}
+    .sectors-intro{position:static}
   }
   @media(max-width:860px){
     nav.menu{display:none}
@@ -356,6 +475,14 @@
     .step{padding:24px 20px}
     .stats-card{grid-template-columns:1fr 1fr}
     .contact-form{padding:24px 20px}
+    .svc-points{grid-template-columns:1fr}
+    .svc-ghost{font-size:7rem}
+    .svc-pane h3{font-size:1.5rem}
+    .sect-list li{font-size:1.1rem;padding:18px 4px}
+    .intro-visual{height:180px}
+    .intro-visual h2{font-size:1.3rem}
+    .values-grid{grid-template-columns:1fr}
+    .mission{padding:24px 22px;font-size:1.05rem}
   }
   @media(max-width:420px){
     .wrap{padding:0 16px}
@@ -480,13 +607,93 @@
     <span class="kicker">Naše storitve</span>
     <h2>Celovite inženirske storitve — od ideje do vzdrževanja</h2>
     <p class="lead">Ponujamo celovite inženirske storitve in upravljanje velikih projektov na področju visokotemperaturnih rešitev — en partner, ena odgovornost, šest povezanih storitev.</p>
-    <div class="teaser-list">
-      <a class="teaser-pill" href="storitve.html"><b>01</b> Inženiring</a>
-      <a class="teaser-pill" href="storitve.html"><b>02</b> Načrtovanje in svetovanje</a>
-      <a class="teaser-pill" href="storitve.html"><b>03</b> Izvedba</a>
-      <a class="teaser-pill" href="storitve.html"><b>04</b> Prodaja in dobava</a>
-      <a class="teaser-pill" href="storitve.html"><b>05</b> Nadzor</a>
-      <a class="teaser-pill" href="storitve.html"><b>06</b> Vzdrževanje in servis</a>
+    <div class="svc-panelwrap">
+      <div class="svc-tabs" role="tablist">
+        <button class="svc-tab active" data-svc="0"><span class="t-num">01</span>Inženiring<span class="t-arrow">→</span></button>
+        <button class="svc-tab" data-svc="1"><span class="t-num">02</span>Načrtovanje in svetovanje<span class="t-arrow">→</span></button>
+        <button class="svc-tab" data-svc="2"><span class="t-num">03</span>Izvedba<span class="t-arrow">→</span></button>
+        <button class="svc-tab" data-svc="3"><span class="t-num">04</span>Prodaja in dobava<span class="t-arrow">→</span></button>
+        <button class="svc-tab" data-svc="4"><span class="t-num">05</span>Nadzor<span class="t-arrow">→</span></button>
+        <button class="svc-tab" data-svc="5"><span class="t-num">06</span>Vzdrževanje in servis<span class="t-arrow">→</span></button>
+      </div>
+      <div class="svc-stage">
+        <div class="svc-ghost">01</div>
+        <div class="svc-pane active">
+          <span class="kicker">Storitev 01</span>
+          <h3>Inženiring</h3>
+          <p>Od začetnega načrtovanja do izvedbe — celovita tehnična podpora vašemu projektu z rešitvami, preverjenimi v najzahtevnejših industrijskih okoljih.</p>
+          <ul class="svc-points">
+            <li>Podrobni inženirski načrti</li>
+            <li>Tehnične rešitve po meri</li>
+            <li>Toplotni izračuni</li>
+            <li>Termografski pregledi</li>
+          </ul>
+          <a class="btn btn-primary" href="#kontakt">Povprašajte nas</a>
+        </div>
+        <div class="svc-pane">
+          <span class="kicker">Storitev 02</span>
+          <h3>Načrtovanje in svetovanje</h3>
+          <p>Strokovni nasveti in podrobno načrtovanje kompleksnih projektov — s prilagojenimi rešitvami za vaše specifične potrebe in cilje.</p>
+          <ul class="svc-points">
+            <li>Strokovno svetovanje</li>
+            <li>Podrobno projektno načrtovanje</li>
+            <li>Prilagojene rešitve</li>
+            <li>Optimizacija stroškov</li>
+          </ul>
+          <a class="btn btn-primary" href="#kontakt">Povprašajte nas</a>
+        </div>
+        <div class="svc-pane">
+          <span class="kicker">Storitev 03</span>
+          <h3>Izvedba</h3>
+          <p>Od manjših inštalacij do velikih kompleksnih industrijskih postavitev — izkušena ekipa zagotavlja zanesljivo izvedbo v vseh sektorjih.</p>
+          <ul class="svc-points">
+            <li>Vgradnja ognjevzdržnih materialov</li>
+            <li>Toplotne izolacije peči</li>
+            <li>Male in velike postavitve</li>
+            <li>Minimalen zastoj proizvodnje</li>
+          </ul>
+          <a class="btn btn-primary" href="#kontakt">Povprašajte nas</a>
+        </div>
+        <div class="svc-pane">
+          <span class="kicker">Storitev 04</span>
+          <h3>Prodaja in dobava</h3>
+          <p>Zanesljiva dobava preverjenih materialov za visokotemperaturne aplikacije — vse na enem mestu.</p>
+          <ul class="svc-points">
+            <li>Tesnila in tkanine</li>
+            <li>Ognjevzdržni betoni</li>
+            <li>Izolacijski materiali in opeke</li>
+            <li>Keramika, moduli, prefabrikati</li>
+          </ul>
+          <span style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="trgovina.html">Poglej izdelke</a>
+            <a class="btn btn-ghost" href="#kontakt">Povprašajte nas</a>
+          </span>
+        </div>
+        <div class="svc-pane">
+          <span class="kicker">Storitev 05</span>
+          <h3>Nadzor</h3>
+          <p>Hitrost, fleksibilnost in točnost — učinkovito vodenje projektov z zanesljivim nadzorom in redno komunikacijo z naročnikom.</p>
+          <ul class="svc-points">
+            <li>Vodenje projektov</li>
+            <li>Nadzor kakovosti</li>
+            <li>Redna poročila naročniku</li>
+            <li>Izkušene nadzorne ekipe</li>
+          </ul>
+          <a class="btn btn-primary" href="#kontakt">Povprašajte nas</a>
+        </div>
+        <div class="svc-pane">
+          <span class="kicker">Storitev 06</span>
+          <h3>Vzdrževanje in servis</h3>
+          <p>Redni pregledi, obnove in preventivno vzdrževanje za daljšo življenjsko dobo vaše opreme — ter triažni pregledi za takojšnje ukrepanje.</p>
+          <ul class="svc-points">
+            <li>Redni in triažni pregledi</li>
+            <li>Obnove obzidav</li>
+            <li>Preventivno vzdrževanje</li>
+            <li>Hitra odzivnost</li>
+          </ul>
+          <a class="btn btn-primary" href="#kontakt">Povprašajte nas</a>
+        </div>
+      </div>
     </div>
     <div class="teaser-cta"><a href="storitve.html">Poglej vse storitve →</a></div>
   </div>
@@ -536,14 +743,79 @@
     <span class="kicker">Sektorji</span>
     <h2>Specializirani za najzahtevnejše industrije</h2>
     <p class="lead">Naše rešitve so preizkušene v okoljih, kjer temperature in zahteve ne dopuščajo kompromisov — od cementarn do sežigalnic.</p>
-    <div class="teaser-list">
-      <a class="teaser-pill dark" href="sektorji.html">Apno in cement</a>
-      <a class="teaser-pill dark" href="sektorji.html">Biomasni kotli</a>
-      <a class="teaser-pill dark" href="sektorji.html">Livarne in jeklarska industrija</a>
-      <a class="teaser-pill dark" href="sektorji.html">Petrokemična industrija</a>
-      <a class="teaser-pill dark" href="sektorji.html">Livarne aluminija</a>
-      <a class="teaser-pill dark" href="sektorji.html">Sežigalnice</a>
-      <a class="teaser-pill dark" href="sektorji.html">Tovarne opek</a>
+    <div class="sectors-split">
+      <div class="sectors-intro">
+        <div class="sect-pane active" data-pane="intro">
+          <div class="intro-visual photo" style="background-image:var(--pt5)">
+            <span class="kicker">Kako izbrati</span>
+            <h2>Poznamo specifike vsake panoge</h2>
+          </div>
+          <p class="lead">Od cementarn do sežigalnic — vsaka industrija ima svoje temperaturne in kemične zahteve. Izberite panogo s seznama za podrobnosti o naših izkušnjah.</p>
+          <div class="intro-stats">
+            <div><b>7</b><span>panog</span></div>
+            <div><b>20+</b><span>let izkušenj</span></div>
+          </div>
+          <p class="sect-note">Vaše industrije ni na seznamu? <a href="#kontakt">Kontaktirajte nas</a> — prilagodimo se tudi drugim visokotemperaturnim aplikacijam.</p>
+        </div>
+        <div class="sect-pane" data-pane="0">
+          <button class="sect-back">← Nazaj na pregled</button>
+          <span class="kicker">Sektor 01</span>
+          <h2>Apno in cement</h2>
+          <p class="lead">Obzidave rotacijskih peči, izmenjevalnikov in hladilnikov klinkerja. Materiali, odporni na abrazijo, alkalije in visoke temperature, zagotavljajo dolgo življenjsko dobo linij za proizvodnjo apna in cementa.</p>
+          <div class="sect-thumbs"><div class="thumb th-2"></div><div class="thumb th-1"></div><div class="thumb th-4"></div></div>
+        </div>
+        <div class="sect-pane" data-pane="1">
+          <button class="sect-back">← Nazaj na pregled</button>
+          <span class="kicker">Sektor 02</span>
+          <h2>Biomasni kotli</h2>
+          <p class="lead">Ognjevzdržne obloge kurišč in kotlov na biomaso. Pravilna izbira materialov zmanjšuje nalepljanje pepela, izboljšuje izgorevanje in podaljšuje intervale med remonti.</p>
+          <div class="sect-thumbs"><div class="thumb th-1"></div><div class="thumb th-6"></div><div class="thumb th-4"></div></div>
+        </div>
+        <div class="sect-pane" data-pane="2">
+          <button class="sect-back">← Nazaj na pregled</button>
+          <span class="kicker">Sektor 03</span>
+          <h2>Livarne in jeklarska industrija</h2>
+          <p class="lead">Obzidave ponev, elektroobločnih in ogrevalnih peči ter livnih žlebov. Materiali, odporni na taline in žlindro, za zanesljivo in varno obratovanje jeklarn in livarn.</p>
+          <div class="sect-thumbs"><div class="thumb th-3"></div><div class="thumb th-6"></div><div class="thumb th-5"></div></div>
+        </div>
+        <div class="sect-pane" data-pane="3">
+          <button class="sect-back">← Nazaj na pregled</button>
+          <span class="kicker">Sektor 04</span>
+          <h2>Petrokemična industrija</h2>
+          <p class="lead">Ognjevzdržne in izolacijske obloge reaktorjev, reformerjev in dimovodnih kanalov. Rešitve za agresivna kemična okolja in visoke procesne temperature.</p>
+          <div class="sect-thumbs"><div class="thumb th-4"></div><div class="thumb th-5"></div><div class="thumb th-1"></div></div>
+        </div>
+        <div class="sect-pane" data-pane="4">
+          <button class="sect-back">← Nazaj na pregled</button>
+          <span class="kicker">Sektor 05</span>
+          <h2>Livarne aluminija</h2>
+          <p class="lead">Obloge talilnih in vzdrževalnih peči za aluminij. Materiali z nizko omočljivostjo zmanjšujejo oprijem taline in korozijo ter izboljšujejo energetsko učinkovitost.</p>
+          <div class="sect-thumbs"><div class="thumb th-3"></div><div class="thumb th-5"></div><div class="thumb th-1"></div></div>
+        </div>
+        <div class="sect-pane" data-pane="5">
+          <button class="sect-back">← Nazaj na pregled</button>
+          <span class="kicker">Sektor 06</span>
+          <h2>Sežigalnice</h2>
+          <p class="lead">Obzidave kurišč in kotlov za termično obdelavo odpadkov. Materiali, odporni na kemično agresivne dimne pline in velika temperaturna nihanja.</p>
+          <div class="sect-thumbs"><div class="thumb th-1"></div><div class="thumb th-4"></div><div class="thumb th-6"></div></div>
+        </div>
+        <div class="sect-pane" data-pane="6">
+          <button class="sect-back">← Nazaj na pregled</button>
+          <span class="kicker">Sektor 07</span>
+          <h2>Tovarne opek</h2>
+          <p class="lead">Obzidave in izolacije tunelskih peči ter peči za žganje opeke. Rešitve za enakomerno temperaturno polje in nižjo porabo energije.</p>
+          <div class="sect-thumbs"><div class="thumb th-2"></div><div class="thumb th-1"></div><div class="thumb th-5"></div></div>
+        </div>
+      </div>
+      <ul class="sect-list">
+        <li data-i="0">Apno in cement</li>
+        <li data-i="1">Biomasni kotli</li>
+        <li data-i="2">Livarne in jeklarska industrija</li>
+        <li data-i="3">Petrokemična industrija</li>
+        <li data-i="4">Livarne aluminija</li>
+        <li data-i="5">Sežigalnice</li>
+        <li data-i="6">Tovarne opek</li>
+      </ul>
     </div>
     <div class="teaser-cta dark"><a href="sektorji.html">Poglej vse sektorje →</a></div>
   </div>
@@ -589,17 +861,33 @@
         <span class="kicker">O nas</span>
         <h2>Vaš zanesljiv partner za visokotemperaturne rešitve</h2>
         <p class="lead">Termogradnje inženiring d.o.o. je specializirano podjetje za vgradnjo ognjevzdržnih in toplotnoizolacijskih materialov v industrijske peči. Z več kot 20 leti izkušenj gradimo dolgoročna partnerstva, ki temeljijo na zaupanju in kakovosti.</p>
-        <div class="teaser-list">
-          <a class="teaser-pill" href="o-nas.html">Zaupanje</a>
-          <a class="teaser-pill" href="o-nas.html">Odličnost</a>
-          <a class="teaser-pill" href="o-nas.html">Inovativnost</a>
-          <a class="teaser-pill" href="o-nas.html">Trajnost</a>
-        </div>
-        <div class="teaser-cta"><a href="o-nas.html">Več o nas →</a></div>
       </div>
       <div class="media-box photo" style="background-image:var(--ph3);background-size:cover;background-position:center">
       </div>
     </div>
+    <div class="values-grid">
+      <div class="value">
+        <h3><span class="dot"></span>Zaupanje</h3>
+        <p>Dolgoročni odnosi s strankami, zgrajeni na zanesljivosti in doslednem izpolnjevanju obljub.</p>
+      </div>
+      <div class="value">
+        <h3><span class="dot"></span>Odličnost</h3>
+        <p>Zasledujemo najvišje standarde kakovosti pri vsakem projektu, ne glede na njegov obseg.</p>
+      </div>
+      <div class="value">
+        <h3><span class="dot"></span>Inovativnost</h3>
+        <p>Nenehno izboljšujemo procese in rešitve ter sledimo razvoju materialov in tehnologij.</p>
+      </div>
+      <div class="value">
+        <h3><span class="dot"></span>Trajnost</h3>
+        <p>Zavezani smo okoljski odgovornosti in energetsko učinkovitim rešitvam.</p>
+      </div>
+    </div>
+    <div class="mission">
+      »Hitre in kakovostne storitve vgradnje, ki temeljijo na partnerstvu in medsebojnem zaupanju.«
+      <small>Naše poslanstvo</small>
+    </div>
+    <div class="teaser-cta"><a href="o-nas.html">Več o nas →</a></div>
   </div>
 </section>
 
@@ -775,6 +1063,52 @@
     },{threshold:.4});
     io.observe(card);
   }else{animate();}
+})();
+(function(){
+  var tabs=document.querySelectorAll('.svc-tab');
+  var panes=document.querySelectorAll('.svc-pane');
+  var ghost=document.querySelector('.svc-ghost');
+  var stage=document.querySelector('.svc-stage');
+  var bgs=['bg-a','bg-b','bg-c'];
+  function setBg(i){
+    bgs.forEach(function(c){stage.classList.remove(c)});
+    stage.classList.add(bgs[i%3]);
+  }
+  setBg(0);
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var i=+tab.dataset.svc;
+      tabs.forEach(function(t){t.classList.remove('active')});
+      panes.forEach(function(p){p.classList.remove('active')});
+      tab.classList.add('active');
+      panes[i].classList.add('active');
+      ghost.textContent=('0'+(i+1)).slice(-2);
+      setBg(i);
+    });
+  });
+})();
+(function(){
+  var items=document.querySelectorAll('.sect-list li');
+  var panes=document.querySelectorAll('.sect-pane');
+  function show(key){
+    panes.forEach(function(p){
+      p.classList.remove('active');
+      if(p.dataset.pane===key){
+        p.classList.add('active');
+        void p.offsetWidth;
+      }
+    });
+    items.forEach(function(li){li.classList.toggle('active',li.dataset.i===key)});
+  }
+  items.forEach(function(li){
+    li.addEventListener('click',function(){
+      if(li.classList.contains('active')){show('intro');}
+      else{show(li.dataset.i);}
+    });
+  });
+  document.querySelectorAll('.sect-back').forEach(function(b){
+    b.addEventListener('click',function(){show('intro')});
+  });
 })();
 </script>
 </body>

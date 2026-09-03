@@ -82,58 +82,31 @@ nav.menu a:hover,nav.menu a.active{color:var(--accent);border-color:var(--accent
 /* ---------- SECTORS (dark typographic index) ---------- */
 .sectors{background:linear-gradient(160deg,var(--bg-deep) 0%,var(--bg-deep2) 100%);color:#fff}
 .sectors .lead{color:#b9c3cf}
-.sectors-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start;margin-top:12px}
-.sectors-intro{position:sticky;top:110px}
-.sect-list{list-style:none;counter-reset:sect}
-.sect-list li{
-  counter-increment:sect;
-  display:flex;align-items:center;gap:20px;
-  padding:22px 6px;border-bottom:1px solid rgba(255,255,255,.14);
-  font-size:clamp(1.15rem,2vw,1.5rem);font-weight:700;letter-spacing:-.01em;
-  color:#dfe5ec;transition:color .25s,padding .25s;cursor:default;
-}
-.sect-list li:first-child{border-top:1px solid rgba(255,255,255,.14)}
-.sect-list li::before{content:counter(sect,decimal-leading-zero);font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.1em;flex:none;width:34px}
-.sect-list li::after{content:"→";margin-left:auto;color:var(--accent);opacity:0;transform:translateX(-8px);transition:.25s}
-.sect-list li:hover{color:#fff;padding-left:16px}
-.sect-list li:hover::after{opacity:1;transform:none}
-.sect-list li.active{color:var(--accent);padding-left:16px}
-.sect-list li.active::after{content:"←";opacity:1;transform:none}
-.sect-note{margin-top:20px;font-size:.9rem;color:#8b96a5}
-.sect-note a{color:var(--accent);font-weight:700}
-.sect-note a:hover{color:#fff}
-
-/* ---------- INTRO PANE: photo-header card ---------- */
-.intro-visual{
-  position:relative;height:230px;margin-bottom:28px;padding:22px;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  background-size:cover;background-position:center;
-  border:1px solid rgba(255,255,255,.14);
-}
-.intro-visual::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(19,26,36,.92) 0%,rgba(19,26,36,.1) 100%)}
-.intro-visual .kicker{position:relative;z-index:1;margin-bottom:8px}
-.intro-visual h2{position:relative;z-index:1;margin-bottom:0;font-size:1.55rem}
-.intro-stats{display:flex;gap:32px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.sectors-lead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-top:12px}
+.sectors-lead .lead{margin:0}
+.intro-stats{display:flex;gap:32px;flex:none}
 .intro-stats div{display:flex;flex-direction:column}
 .intro-stats b{font-size:1.9rem;font-weight:800;color:var(--accent);letter-spacing:-.02em;line-height:1}
 .intro-stats span{font-size:.76rem;color:#8b96a5;text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
-.sect-pane{display:none}
-.sect-pane.active{display:block;animation:sectIn .45s ease}
-@keyframes sectIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
-.sect-back{
-  display:inline-flex;align-items:center;gap:8px;
-  background:none;border:0;cursor:pointer;font:inherit;
-  color:#8b96a5;font-weight:700;font-size:.86rem;
-  letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;padding:0;
-  transition:.2s;
-}
-.sect-back:hover{color:var(--accent)}
-.sect-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-.sect-thumbs .thumb{height:110px;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.14)}
+.sect-note{margin-top:28px;font-size:.9rem;color:#8b96a5}
+.sect-note a{color:var(--accent);font-weight:700}
+.sect-note a:hover{color:#fff}
 .photo{background-size:cover;background-position:center}
-.th-1{background-image:var(--pt1)}.th-2{background-image:var(--pt2)}
-.th-3{background-image:var(--pt3)}.th-4{background-image:var(--pt4)}
-.th-5{background-image:var(--pt5)}.th-6{background-image:var(--pt6)}
+
+/* ---------- SECTOR CARD GRID ---------- */
+.sector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.sector-card{
+  position:relative;overflow:hidden;min-height:320px;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:26px 24px;
+  background-size:cover;background-position:center;
+  border:1px solid rgba(255,255,255,.12);transition:.3s;
+}
+.sector-card::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(19,26,36,.94) 0%,rgba(19,26,36,.4) 55%,rgba(19,26,36,.12) 100%);transition:.3s}
+.sector-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.sector-card:hover::before{background:linear-gradient(0deg,rgba(19,26,36,.97) 0%,rgba(19,26,36,.6) 55%,rgba(19,26,36,.24) 100%)}
+.sector-card .snum{position:relative;z-index:1;font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--accent);margin-bottom:10px}
+.sector-card h3{position:relative;z-index:1;font-size:1.22rem;margin-bottom:10px;color:#fff}
+.sector-card p{position:relative;z-index:1;color:#b9c3cf;font-size:.88rem}
 
 /* ---------- APPROACH STEPS ---------- */
 .approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px}
@@ -167,8 +140,7 @@ footer ul a:hover{color:var(--accent)}
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:960px){
-  .sectors-split{grid-template-columns:1fr;gap:32px}
-  .sectors-intro{position:static}
+  .sector-grid{grid-template-columns:repeat(2,1fr)}
   .approach-grid{grid-template-columns:1fr}
   .f-grid{grid-template-columns:1fr}
 }
@@ -180,11 +152,10 @@ footer ul a:hover{color:var(--accent)}
 @media(max-width:720px){
   section{padding:64px 0}
   h2{font-size:clamp(1.45rem,5.4vw,1.9rem)}
-  .sect-list li{font-size:1.1rem;padding:18px 4px}
+  .sector-grid{grid-template-columns:1fr}
+  .sectors-lead{align-items:flex-start}
   .page-band{min-height:300px}
   .page-band .wrap{padding-top:92px}
-  .intro-visual{height:180px}
-  .intro-visual h2{font-size:1.3rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -233,80 +204,51 @@ footer ul a:hover{color:var(--accent)}
 
 <section class="sectors">
   <div class="wrap">
-    <div class="sectors-split">
-      <div class="sectors-intro">
-        <div class="sect-pane active" data-pane="intro">
-          <div class="intro-visual photo" style="background-image:var(--pt5)">
-            <span class="kicker">Kako izbrati</span>
-            <h2>Poznamo specifike vsake panoge</h2>
-          </div>
-          <p class="lead">Od cementarn do sežigalnic — vsaka industrija ima svoje temperaturne in kemične zahteve. Izberite panogo s seznama za podrobnosti o naših izkušnjah.</p>
-          <div class="intro-stats">
-            <div><b>7</b><span>panog</span></div>
-            <div><b>20+</b><span>let izkušenj</span></div>
-          </div>
-          <p class="sect-note">Vaše industrije ni na seznamu? <a href="index.html#kontakt">Kontaktirajte nas</a> — prilagodimo se tudi drugim visokotemperaturnim aplikacijam.</p>
-        </div>
-        <div class="sect-pane" data-pane="0">
-          <button class="sect-back">← Nazaj na pregled</button>
-          <span class="kicker">Sektor 01</span>
-          <h2>Apno in cement</h2>
-          <p class="lead">Obzidave rotacijskih peči, izmenjevalnikov in hladilnikov klinkerja. Materiali, odporni na abrazijo, alkalije in visoke temperature, zagotavljajo dolgo življenjsko dobo linij za proizvodnjo apna in cementa.</p>
-          <div class="sect-thumbs"><div class="thumb th-2"></div><div class="thumb th-1"></div><div class="thumb th-4"></div></div>
-        </div>
-        <div class="sect-pane" data-pane="1">
-          <button class="sect-back">← Nazaj na pregled</button>
-          <span class="kicker">Sektor 02</span>
-          <h2>Biomasni kotli</h2>
-          <p class="lead">Ognjevzdržne obloge kurišč in kotlov na biomaso. Pravilna izbira materialov zmanjšuje nalepljanje pepela, izboljšuje izgorevanje in podaljšuje intervale med remonti.</p>
-          <div class="sect-thumbs"><div class="thumb th-1"></div><div class="thumb th-6"></div><div class="thumb th-4"></div></div>
-        </div>
-        <div class="sect-pane" data-pane="2">
-          <button class="sect-back">← Nazaj na pregled</button>
-          <span class="kicker">Sektor 03</span>
-          <h2>Livarne in jeklarska industrija</h2>
-          <p class="lead">Obzidave ponev, elektroobločnih in ogrevalnih peči ter livnih žlebov. Materiali, odporni na taline in žlindro, za zanesljivo in varno obratovanje jeklarn in livarn.</p>
-          <div class="sect-thumbs"><div class="thumb th-3"></div><div class="thumb th-6"></div><div class="thumb th-5"></div></div>
-        </div>
-        <div class="sect-pane" data-pane="3">
-          <button class="sect-back">← Nazaj na pregled</button>
-          <span class="kicker">Sektor 04</span>
-          <h2>Petrokemična industrija</h2>
-          <p class="lead">Ognjevzdržne in izolacijske obloge reaktorjev, reformerjev in dimovodnih kanalov. Rešitve za agresivna kemična okolja in visoke procesne temperature.</p>
-          <div class="sect-thumbs"><div class="thumb th-4"></div><div class="thumb th-5"></div><div class="thumb th-1"></div></div>
-        </div>
-        <div class="sect-pane" data-pane="4">
-          <button class="sect-back">← Nazaj na pregled</button>
-          <span class="kicker">Sektor 05</span>
-          <h2>Livarne aluminija</h2>
-          <p class="lead">Obloge talilnih in vzdrževalnih peči za aluminij. Materiali z nizko omočljivostjo zmanjšujejo oprijem taline in korozijo ter izboljšujejo energetsko učinkovitost.</p>
-          <div class="sect-thumbs"><div class="thumb th-3"></div><div class="thumb th-5"></div><div class="thumb th-1"></div></div>
-        </div>
-        <div class="sect-pane" data-pane="5">
-          <button class="sect-back">← Nazaj na pregled</button>
-          <span class="kicker">Sektor 06</span>
-          <h2>Sežigalnice</h2>
-          <p class="lead">Obzidave kurišč in kotlov za termično obdelavo odpadkov. Materiali, odporni na kemično agresivne dimne pline in velika temperaturna nihanja.</p>
-          <div class="sect-thumbs"><div class="thumb th-1"></div><div class="thumb th-4"></div><div class="thumb th-6"></div></div>
-        </div>
-        <div class="sect-pane" data-pane="6">
-          <button class="sect-back">← Nazaj na pregled</button>
-          <span class="kicker">Sektor 07</span>
-          <h2>Tovarne opek</h2>
-          <p class="lead">Obzidave in izolacije tunelskih peči ter peči za žganje opeke. Rešitve za enakomerno temperaturno polje in nižjo porabo energije.</p>
-          <div class="sect-thumbs"><div class="thumb th-2"></div><div class="thumb th-1"></div><div class="thumb th-5"></div></div>
-        </div>
+    <div class="sectors-lead">
+      <p class="lead">Od cementarn do sežigalnic — vsaka industrija ima svoje temperaturne in kemične zahteve. Spodaj so panoge, kjer imamo največ izkušenj.</p>
+      <div class="intro-stats">
+        <div><b>7</b><span>panog</span></div>
+        <div><b>20+</b><span>let izkušenj</span></div>
       </div>
-      <ul class="sect-list">
-        <li data-i="0">Apno in cement</li>
-        <li data-i="1">Biomasni kotli</li>
-        <li data-i="2">Livarne in jeklarska industrija</li>
-        <li data-i="3">Petrokemična industrija</li>
-        <li data-i="4">Livarne aluminija</li>
-        <li data-i="5">Sežigalnice</li>
-        <li data-i="6">Tovarne opek</li>
-      </ul>
     </div>
+    <div class="sector-grid">
+      <div class="sector-card" style="background-image:var(--pt1)">
+        <span class="snum">Sektor 01</span>
+        <h3>Apno in cement</h3>
+        <p>Obzidave rotacijskih peči, izmenjevalnikov in hladilnikov klinkerja. Materiali, odporni na abrazijo, alkalije in visoke temperature, zagotavljajo dolgo življenjsko dobo linij za proizvodnjo apna in cementa.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt2)">
+        <span class="snum">Sektor 02</span>
+        <h3>Biomasni kotli</h3>
+        <p>Ognjevzdržne obloge kurišč in kotlov na biomaso. Pravilna izbira materialov zmanjšuje nalepljanje pepela, izboljšuje izgorevanje in podaljšuje intervale med remonti.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt3)">
+        <span class="snum">Sektor 03</span>
+        <h3>Livarne in jeklarska industrija</h3>
+        <p>Obzidave ponev, elektroobločnih in ogrevalnih peči ter livnih žlebov. Materiali, odporni na taline in žlindro, za zanesljivo in varno obratovanje jeklarn in livarn.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt4)">
+        <span class="snum">Sektor 04</span>
+        <h3>Petrokemična industrija</h3>
+        <p>Ognjevzdržne in izolacijske obloge reaktorjev, reformerjev in dimovodnih kanalov. Rešitve za agresivna kemična okolja in visoke procesne temperature.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt5)">
+        <span class="snum">Sektor 05</span>
+        <h3>Livarne aluminija</h3>
+        <p>Obloge talilnih in vzdrževalnih peči za aluminij. Materiali z nizko omočljivostjo zmanjšujejo oprijem taline in korozijo ter izboljšujejo energetsko učinkovitost.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt6)">
+        <span class="snum">Sektor 06</span>
+        <h3>Sežigalnice</h3>
+        <p>Obzidave kurišč in kotlov za termično obdelavo odpadkov. Materiali, odporni na kemično agresivne dimne pline in velika temperaturna nihanja.</p>
+      </div>
+      <div class="sector-card" style="background-image:var(--pt1)">
+        <span class="snum">Sektor 07</span>
+        <h3>Tovarne opek</h3>
+        <p>Obzidave in izolacije tunelskih peči ter peči za žganje opeke. Rešitve za enakomerno temperaturno polje in nižjo porabo energije.</p>
+      </div>
+    </div>
+    <p class="sect-note">Vaše industrije ni na seznamu? <a href="index.html#kontakt">Kontaktirajte nas</a> — prilagodimo se tudi drugim visokotemperaturnim aplikacijam.</p>
   </div>
 </section>
 
@@ -411,29 +353,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
       toggle.classList.remove('open');
       toggle.setAttribute('aria-expanded','false');
     });
-  });
-})();
-(function(){
-  var items=document.querySelectorAll('.sect-list li');
-  var panes=document.querySelectorAll('.sect-pane');
-  function show(key){
-    panes.forEach(function(p){
-      p.classList.remove('active');
-      if(p.dataset.pane===key){
-        p.classList.add('active');
-        void p.offsetWidth;
-      }
-    });
-    items.forEach(function(li){li.classList.toggle('active',li.dataset.i===key)});
-  }
-  items.forEach(function(li){
-    li.addEventListener('click',function(){
-      if(li.classList.contains('active')){show('intro');}
-      else{show(li.dataset.i);}
-    });
-  });
-  document.querySelectorAll('.sect-back').forEach(function(b){
-    b.addEventListener('click',function(){show('intro')});
   });
 })();
 </script>
