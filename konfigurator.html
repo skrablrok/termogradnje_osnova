@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konfigurator peči — Termogradnje inženiring</title>
+<meta name="description" content="Sestavite svojo industrijsko peč v 3D — izberite ohišje, vrata, dimnik, izolacijo in dodatke ter opazujte, kako se sestavijo v živo.">
+<style>
+/* ---------- base: variables & reset ---------- */
+:root{
+  --ink:#1b2430;
+  --ink-soft:#4a5568;
+  --ink-faint:#8b96a5;
+  --bg:#ffffff;
+  --bg-soft:#f5f7fa;
+  --bg-deep:#131a24;
+  --bg-deep2:#1c2734;
+  --accent:#e05b1f;
+  --accent-dark:#b8460f;
+  --accent-soft:#fdeee4;
+  --line:#e3e8ef;
+  --radius:0px;
+  --shadow:0 10px 30px rgba(19,26,36,.08);
+  --maxw:1220px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lead{color:var(--ink-soft);max-width:640px;font-size:1.02rem}
+
+/* ---------- header & nav ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:-.01em}
+.logo-img{height:34px;width:auto;display:block}
+nav.menu{display:flex;gap:24px;font-size:.94rem;font-weight:600;color:var(--ink-soft)}
+nav.menu a{padding:6px 0;border-bottom:2px solid transparent;transition:.2s;white-space:nowrap}
+nav.menu a:hover,nav.menu a.active{color:var(--accent);border-color:var(--accent)}
+.nav-toggle{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer;
+}
+.nav-toggle span{display:block;height:2.5px;background:var(--ink);transition:.25s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{
+  display:none;position:absolute;top:72px;left:0;right:0;
+  background:#fff;border-bottom:1px solid var(--line);
+  box-shadow:0 18px 30px rgba(19,26,36,.12);
+}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:15px 24px;font-weight:600;color:var(--ink-soft);border-top:1px solid var(--line);font-size:1rem}
+.mobile-menu a:active,.mobile-menu a:hover{color:var(--accent);background:var(--bg-soft)}
+.mobile-menu .mm-cta{color:#fff;background:var(--accent);text-align:center;font-weight:700}
+.mobile-menu .mm-cta:hover{background:var(--accent-dark);color:#fff}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;font-weight:700;font-size:.94rem;
+  background:var(--accent);color:#fff;border:0;cursor:pointer;transition:.2s;box-shadow:0 6px 18px rgba(224,91,31,.35)}
+.btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);transform:none}
+.btn.small{padding:10px 18px;font-size:.85rem}
+
+/* ---------- page hero ---------- */
+.cfg-hero{padding:52px 0 28px}
+.crumb{font-size:.82rem;color:var(--ink-faint);margin-bottom:18px}
+.crumb a:hover{color:var(--accent)}
+.cfg-hero h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:var(--ink)}
+.cfg-hero h1 em{font-style:normal;color:var(--accent)}
+
+/* ---------- builder layout ---------- */
+.builder{padding:8px 0 76px}
+.builder-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+
+.cfg-stage{
+  position:relative;height:560px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--bg-soft) 0%,#fff 72%);
+  overflow:hidden;
+}
+.cfg-stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.cfg-stage canvas:active{cursor:grabbing}
+.cfg-hint{
+  position:absolute;left:16px;bottom:14px;font-size:.76rem;color:var(--ink-faint);
+  background:rgba(255,255,255,.88);padding:7px 12px;border:1px solid var(--line);
+  pointer-events:none;
+}
+.cfg-reset{
+  position:absolute;right:16px;top:14px;padding:9px 16px;font-size:.82rem;font-weight:700;
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);transition:.2s;
+}
+.cfg-reset:hover{border-color:var(--accent);color:var(--accent)}
+.cfg-loading{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.86rem;color:var(--ink-faint);background:var(--bg-soft);transition:opacity .3s;
+}
+.cfg-loading.hide{opacity:0;pointer-events:none}
+
+.cfg-panel{display:flex;flex-direction:column;gap:24px}
+.cfg-group h3{font-size:.86rem;font-weight:700;margin-bottom:12px;color:var(--ink)}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{padding:9px 16px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+  font-size:.85rem;font-weight:600;transition:all .2s}
+.chip:hover{color:var(--ink);border-color:var(--ink-faint)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cfg-summary{border-top:1px solid var(--line);padding-top:18px}
+.cfg-summary h4{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px}
+.cfg-summary ul{list-style:none;display:grid;gap:8px;font-size:.9rem;color:var(--ink-soft);margin-bottom:22px;min-height:24px}
+.cfg-summary ul li{padding-left:16px;position:relative}
+.cfg-summary ul li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;background:var(--accent)}
+.cfg-summary .btn{width:100%;justify-content:center}
+
+/* ---------- footer ---------- */
+footer{background:var(--bg-deep);color:#aab5c2;padding:56px 0 30px;margin-top:20px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer .logo-img{filter:brightness(0) invert(1)}
+footer h4{color:#fff;font-size:.92rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.93rem}
+footer ul a:hover{color:var(--accent)}
+.f-bottom{
+  margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:.83rem;color:#77828f;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  nav.menu{gap:18px;font-size:.9rem}
+}
+@media (max-width:960px){
+  .builder-grid{grid-template-columns:1fr}
+  .cfg-stage{height:440px}
+}
+@media (max-width:860px){
+  nav.menu{display:none}
+  .nav-cta{display:none}
+  .nav-toggle{display:flex}
+}
+@media (max-width:720px){
+  .f-grid{grid-template-columns:1fr}
+  .f-grid > div + div{margin-top:8px}
+  .cfg-stage{height:380px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <img class="logo-img" src="slike/logo.png" alt="Termogradnje">
+    </a>
+    <nav class="menu" aria-label="Glavna navigacija">
+      <a href="storitve.html">Storitve</a>
+      <a href="sektorji.html">Sektorji</a>
+      <a href="proces.html">Kako delamo</a>
+      <a href="o-nas.html">O nas</a>
+      <a href="reference.html">Reference</a>
+      <a href="trgovina.html">Izdelki</a>
+      <a href="konfigurator.html" class="active">Konfigurator</a>
+    </nav>
+    <a class="btn small nav-cta" href="index.html#kontakt">Kontakt</a>
+    <button class="nav-toggle" aria-label="Meni" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" aria-label="Mobilni meni">
+    <a href="storitve.html">Storitve</a>
+    <a href="sektorji.html">Sektorji</a>
+    <a href="proces.html">Kako delamo</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="reference.html">Reference</a>
+    <a href="trgovina.html">Izdelki</a>
+    <a href="konfigurator.html">Konfigurator</a>
+    <a class="mm-cta" href="index.html#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<section class="cfg-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Domov</a> / <span style="color:var(--ink)">Konfigurator</span></div>
+    <span class="kicker">Konfigurator</span>
+    <h1>Sestavite svojo <em>peč po meri</em></h1>
+    <p class="lead">Izberite ohišje, vrata, dimnik, izolacijo in dodatke — vaša peč se sestavi v živo, v 3D. Ko ste zadovoljni z izbiro, nam jo pošljite in pripravimo ponudbo.</p>
+  </div>
+</section>
+
+<section class="builder">
+  <div class="wrap builder-grid">
+    <div class="cfg-stage">
+      <canvas id="cfgCanvas"></canvas>
+      <div class="cfg-loading" id="cfgLoading">Nalagam 3D pogled …</div>
+      <button class="cfg-reset" id="resetView" type="button">Ponastavi pogled</button>
+      <div class="cfg-hint">Povlecite za vrtenje · Skrolajte za približanje</div>
+    </div>
+
+    <div class="cfg-panel">
+      <div class="cfg-group">
+        <h3>Oblika ohišja</h3>
+        <div class="chips" data-group="shape">
+          <button class="chip on" data-value="box" type="button">Kvadratna</button>
+          <button class="chip" data-value="cyl" type="button">Cilindrična</button>
+        </div>
+      </div>
+      <div class="cfg-group">
+        <h3>Velikost</h3>
+        <div class="chips" data-group="size">
+          <button class="chip" data-value="s" type="button">Majhna</button>
+          <button class="chip on" data-value="m" type="button">Srednja</button>
+          <button class="chip" data-value="l" type="button">Velika</button>
+        </div>
+      </div>
+      <div class="cfg-group">
+        <h3>Vrata</h3>
+        <div class="chips" data-group="door">
+          <button class="chip on" data-value="round" type="button">Okrogla</button>
+          <button class="chip" data-value="square" type="button">Kvadratna</button>
+        </div>
+      </div>
+      <div class="cfg-group">
+        <h3>Dimnik</h3>
+        <div class="chips" data-group="chimney">
+          <button class="chip on" data-value="none" type="button">Brez</button>
+          <button class="chip" data-value="short" type="button">Kratek</button>
+          <button class="chip" data-value="tall" type="button">Visok</button>
+        </div>
+      </div>
+      <div class="cfg-group">
+        <h3>Izolacijska obloga</h3>
+        <div class="chips" data-group="insulation">
+          <button class="chip on" data-value="none" type="button">Brez</button>
+          <button class="chip" data-value="standard" type="button">Standardna</button>
+          <button class="chip" data-value="premium" type="button">Premium</button>
+        </div>
+      </div>
+      <div class="cfg-group">
+        <h3>Dodatki</h3>
+        <div class="chips" data-group="addons" data-multi="1">
+          <button class="chip" data-value="burner" type="button">Gorilnik</button>
+          <button class="chip" data-value="cabinet" type="button">Krmilna omara</button>
+          <button class="chip" data-value="legs" type="button">Podstavek</button>
+        </div>
+      </div>
+
+      <div class="cfg-summary">
+        <h4>Vaša konfiguracija</h4>
+        <ul id="cfgSummary"></ul>
+        <a class="btn" href="index.html#kontakt">Povprašajte za ponudbo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <img class="logo-img" src="slike/logo.png" alt="Termogradnje">
+        </a>
+        <p style="margin-top:16px;font-size:.92rem;max-width:320px">Ognjevzdržni in termoizolacijski materiali iz lastne proizvodnje in preverjene dobave.</p>
+      </div>
+      <div>
+        <h4>Povezave</h4>
+        <ul>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="sektorji.html">Sektorji</a></li>
+          <li><a href="proces.html">Kako delamo</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="trgovina.html">Izdelki</a></li>
+          <li><a href="konfigurator.html">Konfigurator</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>Cankarjeva cesta 1, 1270 Litija</li>
+          <li><a href="tel:+38618995076">01 899 50 76</a></li>
+          <li><a href="mailto:info@termogradnje.si">info@termogradnje.si</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year"></span> Termogradnje inženiring d.o.o. · ID za DDV: SI68206836</span>
+      <span>Cankarjeva cesta 1, 1270 Litija</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function(){
+  var toggle=document.querySelector('.nav-toggle');
+  var menu=document.querySelector('.mobile-menu');
+  toggle.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    toggle.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      menu.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+})();
+</script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const canvas = document.getElementById('cfgCanvas');
+const stage = document.querySelector('.cfg-stage');
+const loading = document.getElementById('cfgLoading');
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+const START_CAM = { pos: [4.4, 2.7, 5.3], target: [0, 0.9, 0] };
+camera.position.set(...START_CAM.pos);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 3;
+controls.maxDistance = 12;
+controls.maxPolarAngle = Math.PI / 2 - 0.02;
+controls.target.set(...START_CAM.target);
+
+scene.add(new THREE.AmbientLight(0xffffff, 2.2));
+const key = new THREE.DirectionalLight(0xffffff, 4.5);
+key.position.set(5, 8, 4);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffd9c2, 2.2);
+fill.position.set(-5, 4, -3);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 1.6);
+rim.position.set(-2, 2, 5);
+scene.add(rim);
+
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(7, 48),
+  new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 })
+);
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+
+const ring = new THREE.Mesh(
+  new THREE.RingGeometry(2.6, 2.66, 64),
+  new THREE.MeshBasicMaterial({ color: 0xe3e8ef, side: THREE.DoubleSide })
+);
+ring.rotation.x = -Math.PI / 2;
+ring.position.y = 0.001;
+scene.add(ring);
+
+const furnaceGroup = new THREE.Group();
+scene.add(furnaceGroup);
+
+/* ---------- materials ---------- */
+const shellMat = new THREE.MeshStandardMaterial({ color: 0x9099a3, metalness: 0.55, roughness: 0.4 });
+const doorMat = new THREE.MeshStandardMaterial({ color: 0x3a4652, metalness: 0.6, roughness: 0.35 });
+const insulationStdMat = new THREE.MeshStandardMaterial({ color: 0xb9c3cf, metalness: 0.1, roughness: 0.8 });
+const insulationPremMat = new THREE.MeshStandardMaterial({ color: 0xe05b1f, metalness: 0.2, roughness: 0.5 });
+const chimneyMat = new THREE.MeshStandardMaterial({ color: 0x4a5568, metalness: 0.5, roughness: 0.45 });
+const burnerMat = new THREE.MeshStandardMaterial({ color: 0xb8460f, metalness: 0.4, roughness: 0.5 });
+const cabinetMat = new THREE.MeshStandardMaterial({ color: 0x2c3542, metalness: 0.3, roughness: 0.6 });
+const screenMat = new THREE.MeshStandardMaterial({ color: 0xe05b1f, emissive: 0xe05b1f, emissiveIntensity: 0.6, roughness: 0.4 });
+const legMat = new THREE.MeshStandardMaterial({ color: 0x333d47, metalness: 0.5, roughness: 0.45 });
+
+const SIZE_SCALE = { s: 0.75, m: 1, l: 1.3 };
+
+/* ---------- state ---------- */
+const state = {
+  shape: 'box',
+  size: 'm',
+  door: 'round',
+  chimney: 'none',
+  insulation: 'none',
+  addons: new Set(),
+};
+
+const LABELS = {
+  shape: { box: 'Kvadratno ohišje', cyl: 'Cilindrično ohišje' },
+  size: { s: 'Majhna velikost', m: 'Srednja velikost', l: 'Velika velikost' },
+  door: { round: 'Okrogla vrata', square: 'Kvadratna vrata' },
+  chimney: { none: null, short: 'Kratek dimnik', tall: 'Visok dimnik' },
+  insulation: { none: null, standard: 'Standardna izolacija', premium: 'Premium izolacija' },
+  addons: { burner: 'Gorilnik', cabinet: 'Krmilna omara', legs: 'Podstavek na nogah' },
+};
+
+function clearGroup(g) {
+  while (g.children.length) {
+    const child = g.children.pop();
+    child.geometry && child.geometry.dispose();
+  }
+}
+
+function animateIn(mesh, finalY, delayMs) {
+  const duration = 550;
+  const startAt = performance.now() + delayMs;
+  const dropFrom = finalY + 2.2;
+  mesh.position.y = dropFrom;
+  mesh.scale.setScalar(0.001);
+  function step(now) {
+    if (now < startAt) { requestAnimationFrame(step); return; }
+    const t = Math.min((now - startAt) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    mesh.position.y = dropFrom + (finalY - dropFrom) * eased;
+    mesh.scale.setScalar(0.001 + 0.999 * eased);
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function buildFurnace() {
+  clearGroup(furnaceGroup);
+  const scale = SIZE_SCALE[state.size];
+  const parts = [];
+
+  const shellH = 1.8 * scale, shellW = 2.4 * scale, shellD = 1.8 * scale, shellR = 1.0 * scale;
+
+  const shellMesh = state.shape === 'box'
+    ? new THREE.Mesh(new THREE.BoxGeometry(shellW, shellH, shellD), shellMat)
+    : new THREE.Mesh(new THREE.CylinderGeometry(shellR, shellR, shellH, 32), shellMat);
+  shellMesh.position.set(0, shellH / 2, 0);
+  furnaceGroup.add(shellMesh);
+  parts.push({ mesh: shellMesh, y: shellH / 2, delay: 0 });
+
+  const doorZ = state.shape === 'box' ? shellD / 2 + 0.03 : shellR + 0.03;
+  const doorMesh = state.door === 'round'
+    ? new THREE.Mesh(new THREE.CylinderGeometry(0.42 * scale, 0.42 * scale, 0.08, 32), doorMat)
+    : new THREE.Mesh(new THREE.BoxGeometry(0.78 * scale, 0.78 * scale, 0.08), doorMat);
+  if (state.door === 'round') doorMesh.rotation.x = Math.PI / 2;
+  doorMesh.position.set(0, shellH / 2, doorZ);
+  furnaceGroup.add(doorMesh);
+  parts.push({ mesh: doorMesh, y: shellH / 2, delay: 110 });
+
+  if (state.insulation !== 'none') {
+    const mat = state.insulation === 'standard' ? insulationStdMat : insulationPremMat;
+    const bandH = 0.5 * scale;
+    const bandMesh = state.shape === 'box'
+      ? new THREE.Mesh(new THREE.BoxGeometry(shellW + 0.1, bandH, shellD + 0.1), mat)
+      : new THREE.Mesh(new THREE.CylinderGeometry(shellR + 0.07, shellR + 0.07, bandH, 32), mat);
+    const y = shellH * 0.62;
+    bandMesh.position.set(0, y, 0);
+    furnaceGroup.add(bandMesh);
+    parts.push({ mesh: bandMesh, y, delay: 200 });
+  }
+
+  if (state.chimney !== 'none') {
+    const h = state.chimney === 'short' ? 0.9 * scale : 1.6 * scale;
+    const chMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * scale, 0.27 * scale, h, 20), chimneyMat);
+    const xOff = state.shape === 'box' ? -shellW * 0.22 : -shellR * 0.35;
+    const y = shellH + h / 2;
+    chMesh.position.set(xOff, y, 0);
+    furnaceGroup.add(chMesh);
+    parts.push({ mesh: chMesh, y, delay: 280 });
+  }
+
+  if (state.addons.has('burner')) {
+    const bMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * scale, 0.16 * scale, 0.9 * scale, 16), burnerMat);
+    bMesh.rotation.z = Math.PI / 2;
+    const x = (state.shape === 'box' ? shellW / 2 : shellR) + 0.45 * scale;
+    const y = shellH * 0.35;
+    bMesh.position.set(x, y, 0);
+    furnaceGroup.add(bMesh);
+    parts.push({ mesh: bMesh, y, delay: 360 });
+  }
+
+  if (state.addons.has('cabinet')) {
+    const cMesh = new THREE.Mesh(new THREE.BoxGeometry(0.5 * scale, 0.9 * scale, 0.5 * scale), cabinetMat);
+    const x = -((state.shape === 'box' ? shellW / 2 : shellR) + 0.3 * scale);
+    const y1 = 0.45 * scale;
+    cMesh.position.set(x, y1, 0);
+    furnaceGroup.add(cMesh);
+    parts.push({ mesh: cMesh, y: y1, delay: 420 });
+
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.22 * scale, 0.14 * scale), screenMat);
+    const y2 = 0.72 * scale;
+    screen.position.set(x, y2, 0.26 * scale);
+    furnaceGroup.add(screen);
+    parts.push({ mesh: screen, y: y2, delay: 440 });
+  }
+
+  let standHeight = 0;
+  if (state.addons.has('legs')) {
+    standHeight = 0.4 * scale;
+    const legR = state.shape === 'box' ? shellW / 2 - 0.15 * scale : shellR * 0.7;
+    const legD = state.shape === 'box' ? shellD / 2 - 0.15 * scale : shellR * 0.7;
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([sx, sz], i) => {
+      const legMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.06 * scale, 0.06 * scale, standHeight, 12), legMat);
+      const y = -standHeight / 2;
+      legMesh.position.set(sx * legR, y, sz * legD);
+      furnaceGroup.add(legMesh);
+      parts.push({ mesh: legMesh, y, delay: 480 + i * 30 });
+    });
+  }
+  furnaceGroup.position.y = standHeight;
+
+  parts.forEach(p => animateIn(p.mesh, p.y, p.delay));
+  updateSummary();
+}
+
+function updateSummary() {
+  const items = [
+    LABELS.shape[state.shape],
+    LABELS.size[state.size],
+    LABELS.door[state.door],
+    LABELS.chimney[state.chimney],
+    LABELS.insulation[state.insulation],
+    ...[...state.addons].map(v => LABELS.addons[v]),
+  ].filter(Boolean);
+  document.getElementById('cfgSummary').innerHTML = items.map(i => `<li>${i}</li>`).join('');
+}
+
+document.querySelectorAll('.chips').forEach(group => {
+  const key = group.dataset.group;
+  const multi = group.dataset.multi === '1';
+  group.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.value;
+      if (multi) {
+        btn.classList.toggle('on');
+        if (btn.classList.contains('on')) state.addons.add(val); else state.addons.delete(val);
+      } else {
+        group.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        state[key] = val;
+      }
+      buildFurnace();
+    });
+  });
+});
+
+document.getElementById('resetView').addEventListener('click', () => {
+  camera.position.set(...START_CAM.pos);
+  controls.target.set(...START_CAM.target);
+  controls.update();
+});
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+buildFurnace();
+animate();
+loading.classList.add('hide');
+</script>
+</body>
+</html>
