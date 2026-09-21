@@ -107,11 +107,11 @@
   .mobile-menu .mm-cta{color:#fff;background:var(--accent);text-align:center;font-weight:700}
   .mobile-menu .mm-cta:hover{background:var(--accent-dark);color:#fff}
 
-  /* ---------- HERO: obzidava porthole ---------- */
+  /* ---------- HERO SLIDER ---------- */
   .hero{
     position:relative;overflow:hidden;
     background:linear-gradient(160deg,var(--bg-deep) 0%,var(--bg-deep2) 55%,#26313f 100%);
-    color:#fff;
+    color:#fff;height:clamp(480px,calc(100svh - 172px),660px);
   }
   .hero::before{
     content:"";position:absolute;inset:0;
@@ -120,64 +120,36 @@
       radial-gradient(500px 400px at 70% 90%,rgba(224,91,31,.12),transparent 60%);
     pointer-events:none;z-index:1;
   }
-  .hero-grid{
-    position:relative;z-index:2;
-    display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
-    padding:132px 24px 76px;
+  .hero-slide{
+    position:absolute;inset:0;display:flex;align-items:center;
+    opacity:0;transition:opacity .8s ease;pointer-events:none;z-index:2;
+    padding-bottom:40px;
+    background-size:cover;background-position:center;
   }
+  .hero-slide.active{opacity:1;pointer-events:auto}
+  .hero-slide.hs-1{background-image:linear-gradient(100deg,rgba(19,26,36,.9) 0%,rgba(19,26,36,.55) 55%,rgba(19,26,36,.25) 100%),var(--ph1)}
+  .hero-slide.hs-2{background-image:linear-gradient(100deg,rgba(19,26,36,.9) 0%,rgba(24,16,10,.55) 55%,rgba(24,16,10,.25) 100%),var(--ph2)}
+  .hero-slide.hs-3{background-image:linear-gradient(100deg,rgba(19,26,36,.9) 0%,rgba(16,22,31,.5) 55%,rgba(16,22,31,.2) 100%),var(--ph3)}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;width:100%}
   .hero .kicker{color:#f0895a}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.3rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:20px}
-  .hero h1 em{font-style:normal;color:var(--accent)}
-  .hero-copy p{color:#b9c3cf;font-size:1.12rem;max-width:540px;margin-bottom:34px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero-slide p{color:#b9c3cf;font-size:1.12rem;max-width:540px;margin-bottom:34px}
   .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-
-  /* -- the porthole: a furnace inspection window onto a wall being built live -- */
-  .hero-visual{display:flex;flex-direction:column;align-items:center;gap:18px}
-  .hero-porthole{position:relative;width:min(420px,88%);aspect-ratio:1/1;margin:0 auto}
-  .porthole-glass{
-    position:absolute;inset:12px;border-radius:50%;overflow:hidden;background:#0a0d12;
-    box-shadow:
-      0 0 0 9px #1c2734,
-      0 0 0 13px rgba(255,255,255,.07),
-      inset 0 0 50px rgba(0,0,0,.85),
-      0 40px 80px rgba(0,0,0,.45);
+  .hero-dots{
+    position:absolute;bottom:88px;left:0;right:0;z-index:3;
+    display:flex;justify-content:center;gap:10px;
   }
-  .porthole-glow{
-    position:absolute;inset:0;z-index:1;
-    background:radial-gradient(circle at 50% 88%,rgba(224,91,31,.6),transparent 62%);
-    animation:portholeGlow 4.5s ease-in-out infinite;
+  .hdot{width:34px;height:4px;background:rgba(255,255,255,.3);border:0;cursor:pointer;transition:.25s;padding:0}
+  .hdot.active{background:var(--accent)}
+  .hero-arrow{
+    position:absolute;top:45%;z-index:3;
+    width:46px;height:46px;border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.06);color:#fff;font-size:1.2rem;
+    cursor:pointer;transition:.2s;
   }
-  @keyframes portholeGlow{0%,100%{opacity:.65}50%{opacity:1}}
-  .porthole-wall{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column-reverse;gap:4px;padding:6px}
-  .brick-row{display:flex;gap:4px;flex:1}
-  .brick-row.odd{margin-left:-6%}
-  .brick{
-    flex:1;min-width:0;
-    background:linear-gradient(160deg,var(--bc1,#c9642e),var(--bc2,#9c4a1a));
-    box-shadow:inset 0 -2px 3px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.12);
-    opacity:0;transform:translateY(16px) scale(.9);
-    animation:brickIn .5s cubic-bezier(.22,.9,.3,1) forwards;
-    animation-delay:var(--d);
-  }
-  @keyframes brickIn{to{opacity:1;transform:none}}
-  .porthole-embers{position:absolute;inset:0;z-index:3;pointer-events:none}
-  .ember{
-    position:absolute;bottom:8%;width:4px;height:4px;border-radius:50%;background:#ffb27a;
-    box-shadow:0 0 10px 3px rgba(224,91,31,.85);opacity:0;
-    animation:emberRise 3.4s ease-in infinite;
-  }
-  @keyframes emberRise{
-    0%{opacity:0;transform:translateY(0) scale(.6)}
-    12%{opacity:.9}
-    100%{opacity:0;transform:translateY(-170px) scale(1.15)}
-  }
-  .porthole-rivets{position:absolute;inset:0;pointer-events:none}
-  .rivet{
-    position:absolute;width:7px;height:7px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#c7cfd9,#2c3542 72%);
-    box-shadow:0 1px 2px rgba(0,0,0,.6);transform:translate(-50%,-50%);
-  }
-  .hero-visual-caption{font-size:.8rem;color:#8b96a5;letter-spacing:.03em;text-align:center}
+  .hero-arrow:hover{background:var(--accent);border-color:var(--accent)}
+  .harrow-l{left:22px}.harrow-r{right:22px}
 
   /* ---------- STATS ---------- */
   .stats{
@@ -461,14 +433,15 @@
   /* ---------- RESPONSIVE ---------- */
   @media(min-width:1600px){
     :root{--max:1260px}
+    .hero{height:clamp(480px,calc(100svh - 172px),700px)}
   }
   @media(max-width:1080px){
     .hero-grid{gap:36px}
   }
   @media(max-width:960px){
-    .hero-grid{grid-template-columns:1fr;padding:112px 24px 52px;gap:44px}
-    .hero-porthole{width:min(320px,72%)}
-    .hero-copy p{font-size:1.04rem}
+    .hero{height:clamp(460px,calc(100svh - 160px),600px)}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-slide p{font-size:1.04rem}
     .steps,.prod-grid{grid-template-columns:repeat(2,1fr)}
     .stats-card{grid-template-columns:repeat(2,1fr)}
     .stat:nth-child(3){border-left:0}
@@ -493,8 +466,9 @@
     .nav-toggle{display:flex}
   }
   @media(max-width:720px){
-    .hero-grid{padding-top:100px}
-    .hero-porthole{width:min(280px,78%)}
+    .hero{height:clamp(440px,calc(100svh - 150px),560px)}
+    .hero-arrow{display:none}
+    .hero-dots{bottom:80px}
     section{padding:64px 0}
     h2{font-size:clamp(1.45rem,5.4vw,1.9rem)}
     .steps,.prod-grid{grid-template-columns:1fr}
@@ -512,10 +486,12 @@
   }
   @media(max-width:420px){
     .wrap{padding:0 16px}
+    .hero{height:clamp(480px,calc(100svh - 140px),600px)}
     .hero h1{font-size:1.9rem}
-    .hero-copy p{font-size:.98rem}
+    .hero-slide p{font-size:.98rem}
     .hero-ctas{flex-direction:column;align-items:stretch}
     .hero-ctas .btn{text-align:center}
+    .hero-dots{bottom:72px}
     .stats-card{grid-template-columns:1fr 1fr}
     .stat{padding:20px 10px}
     .stat b{font-size:1.6rem}
@@ -564,27 +540,54 @@
 
 <!-- ============ HERO ============ -->
 <div class="hero" id="top">
+  <div class="hero-slide hs-1 active">
   <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="kicker">Ognjevzdržne in izolacijske obzidave</span>
-      <h1>Obzidave, ki prenesejo <em>do 1.700 °C</em></h1>
-      <p>Vgradnja ognjevzdržnih in toplotnoizolacijskih obzidav industrijskih peči, kotlov in sežigalnic je naša osrednja dejavnost — natančna, zanesljiva in zasnovana za dolgo življenjsko dobo. Že več kot 20 let.</p>
+    <div>
+      <span class="kicker">Visokotemperaturne industrijske rešitve</span>
+      <h1>Natančnost <em>v izvedbi</em></h1>
+      <p>Inovativni inženiring za industrijsko odličnost. Že več kot 20 let smo zanesljiv partner pri vgradnji ognjevzdržnih in toplotnoizolacijskih materialov v industrijske peči — od načrtovanja do vzdrževanja.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#kontakt">Povprašajte za obzidavo</a>
-        <a class="btn btn-ghost" href="proces.html">Poglej proces izvedbe</a>
+        <a class="btn btn-primary" href="#kontakt">Povprašajte nas</a>
+        <a class="btn btn-ghost" href="#storitve">Naše storitve</a>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="hero-porthole" id="heroPorthole" aria-hidden="true">
-        <div class="porthole-glass">
-          <div class="porthole-glow"></div>
-          <div class="porthole-wall" id="heroWall"></div>
-          <div class="porthole-embers" id="heroEmbers"></div>
-        </div>
-        <div class="porthole-rivets" id="heroRivets"></div>
+  </div>
+  </div>
+
+  <div class="hero-slide hs-2">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Izvedba in vgradnja</span>
+      <h1>Ognjevzdržne obzidave <em>industrijskih peči</em></h1>
+      <p>Od manjših inštalacij do velikih kompleksnih industrijskih postavitev — z natančno vgradnjo in minimalnim zastojem vaše proizvodnje.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#storitve">Več o izvedbi</a>
+        <a class="btn btn-ghost" href="#kontakt">Povpraševanje</a>
       </div>
-      <p class="hero-visual-caption">Ognjevzdržna obzidava — vgradnja v živo</p>
     </div>
+  </div>
+  </div>
+
+  <div class="hero-slide hs-3">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Vzdrževanje in servis</span>
+      <h1>Daljša življenjska doba <em>vaše opreme</em></h1>
+      <p>Redni in triažni pregledi, obnove obzidav ter preventivno vzdrževanje — s hitro odzivnostjo in zanesljivo tehnično podporo.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#storitve">Več o vzdrževanju</a>
+        <a class="btn btn-ghost" href="#kontakt">Kontakt</a>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <button class="hero-arrow harrow-l" aria-label="Prejšnji">‹</button>
+  <button class="hero-arrow harrow-r" aria-label="Naslednji">›</button>
+  <div class="hero-dots">
+    <button class="hdot active" data-h="0" aria-label="1"></button>
+    <button class="hdot" data-h="1" aria-label="2"></button>
+    <button class="hdot" data-h="2" aria-label="3"></button>
   </div>
 </div>
 
@@ -1023,52 +1026,20 @@
   });
 })();
 (function(){
-  var wall = document.getElementById('heroWall');
-  var rivetsEl = document.getElementById('heroRivets');
-  var embersEl = document.getElementById('heroEmbers');
-  if(!wall) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tones = [['#d97a3f','#a8501f'],['#c9642e','#8f3f18'],['#e0803f','#b5541e'],['#bf5a28','#8c3f14']];
-  var rows = 12, cols = 9;
-
-  var wallHtml = '';
-  for(var r=0;r<rows;r++){
-    var rowClass = 'brick-row' + (r % 2 ? ' odd' : '');
-    var cells = '';
-    for(var c=0;c<cols;c++){
-      var delay = reduce ? 0 : (r*0.07 + c*0.03);
-      var tone = tones[(r+c) % tones.length];
-      cells += '<span class="brick" style="--d:'+delay.toFixed(3)+'s;--bc1:'+tone[0]+';--bc2:'+tone[1]+'"></span>';
-    }
-    wallHtml += '<span class="'+rowClass+'">'+cells+'</span>';
+  var slides=document.querySelectorAll('.hero-slide');
+  var dots=document.querySelectorAll('.hdot');
+  var cur=0,timer;
+  function go(i){
+    cur=(i+slides.length)%slides.length;
+    slides.forEach(function(s,j){s.classList.toggle('active',j===cur)});
+    dots.forEach(function(d,j){d.classList.toggle('active',j===cur)});
   }
-  wall.innerHTML = wallHtml;
-  if(reduce){
-    wall.querySelectorAll('.brick').forEach(function(b){
-      b.style.animation='none'; b.style.opacity=1; b.style.transform='none';
-    });
-  }
-
-  var rivetCount = 16, rivetHtml = '';
-  for(var i=0;i<rivetCount;i++){
-    var angle = (i/rivetCount) * Math.PI*2;
-    var x = 50 + Math.cos(angle)*47;
-    var y = 50 + Math.sin(angle)*47;
-    rivetHtml += '<span class="rivet" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%"></span>';
-  }
-  rivetsEl.innerHTML = rivetHtml;
-
-  if(!reduce){
-    var buildTime = (rows-1)*0.07 + (cols-1)*0.03 + 0.6;
-    var emberCount = 7, emberHtml = '';
-    for(var e=0;e<emberCount;e++){
-      var left = 15 + Math.random()*70;
-      var edelay = buildTime + Math.random()*2;
-      var dur = (2.8 + Math.random()*1.4).toFixed(2);
-      emberHtml += '<span class="ember" style="left:'+left.toFixed(1)+'%;animation-delay:'+edelay.toFixed(2)+'s;animation-duration:'+dur+'s"></span>';
-    }
-    embersEl.innerHTML = emberHtml;
-  }
+  function auto(){timer=setInterval(function(){go(cur+1)},6000)}
+  function reset(){clearInterval(timer);auto()}
+  document.querySelector('.harrow-l').addEventListener('click',function(){go(cur-1);reset()});
+  document.querySelector('.harrow-r').addEventListener('click',function(){go(cur+1);reset()});
+  dots.forEach(function(d){d.addEventListener('click',function(){go(+d.dataset.h);reset()})});
+  auto();
 })();
 (function(){
   var nums=document.querySelectorAll('.stat b[data-count]');
